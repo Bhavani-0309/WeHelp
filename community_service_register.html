@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+<title>Community Service Registration</title>
+<link rel="stylesheet" href="style_form.css">
+</head>
+
+<body>
+<style>
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    margin:0;
+
+    background-image:
+    linear-gradient(
+    rgba(0,0,0,0.55),
+    rgba(0,0,0,0.55)
+    ),
+    url("volunteer.jpeg");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    font-family:Arial,sans-serif;
+}
+.container{
+    width:700px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(6px);
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+</style>
+
+<div class="container">
+
+<h1>🤝 Community Service Registration</h1>
+
+<form action="community_service_register.php"
+method="POST"
+enctype="multipart/form-data">
+
+<label>Name:</label><br> <input type="text" name="name" required>
+
+<br><br>
+
+<label>Age:</label><br> <input type="number" name="age" required>
+
+<br><br>
+
+<label>Gender:</label><br>
+
+<select name="gender" required>
+
+<option value="">Select Gender</option>
+
+<option>Male</option>
+
+<option>Female</option>
+
+</select>
+
+<br><br>
+
+<label>Location:</label><br> <input type="text" name="location" required>
+
+<br><br>
+
+<label>Email </label>
+<input
+type="email"
+name="email"
+id="email"
+required>
+<button
+type="button"
+id="sendBtn"
+onclick="sendOTP()">
+
+Send OTP
+
+</button>
+
+<br><br>
+
+<label>Enter OTP</label>
+
+<input
+type="text"
+id="otp">
+
+<button
+type="button"
+id="verifyBtn"
+onclick="verifyOTP()">
+
+Verify OTP
+
+</button>
+<button
+type="button"
+id="resendBtn"
+onclick="resendOTP()"
+disabled>
+
+Resend OTP (30s)
+
+</button>
+
+<br><br>
+
+<script>
+document.getElementById("email").addEventListener("input", function () {
+
+    let email = this.value;
+
+    let gmailPattern = /^[A-Za-z0-9._%+-]+@gmail\.com$/;
+
+    if (!gmailPattern.test(email)) {
+        this.setCustomValidity(
+            "Enter a valid Gmail address (example: abc@gmail.com)"
+        );
+    } else {
+        this.setCustomValidity("");
+    }
+
+});
+</script>
+
+<br><br>
+
+<label>Set Password:</label><br> <input type="password" name="password" required>
+
+<br><br>
+
+<label>Contact:</label><br> <input type="text" name="contact" pattern="[0-9]{10}" required>
+
+<br><br>
+
+<label>Service Needed:</label><br>
+
+<select name="service_needed" required>
+
+<option value="">Select</option>
+
+<option>Care Taker</option>
+
+<option>Nursing</option>
+
+</select>
+
+<br><br>
+
+<label>Duration Needed (Days):</label><br>
+
+<input type="number"
+name="duration"
+required>
+
+<br><br>
+
+<label>Preferred Timings:</label><br>
+
+<select name="timing" required>
+
+<option value="">Select Timing</option>
+
+<option>Morning</option>
+
+<option>Afternoon</option>
+
+<option>Night</option>
+
+<option>Full Day</option>
+
+</select>
+
+<br><br>
+
+<label>Qualification:</label><br>
+
+<input type="text"
+name="qualification"
+required>
+
+<br><br>
+
+<label>Aadhar Proof:</label><br>
+
+<input
+type="file"
+name="certificate"
+id="certificate"
+accept=".pdf,.jpg,.jpeg,.png"
+required>
+
+<small style="color:white;">
+Only PDF, JPG, JPEG and PNG files are allowed
+</small>
+<br><br>
+
+<label>Experience:</label><br>
+
+<input type="text"
+name="experience"
+required>
+
+<br><br>
+
+<button
+type="submit"
+id="registerBtn"
+disabled>
+
+Register
+
+</button>
+
+</form>
+
+</div>
+
+<script>
+
+document.querySelectorAll('input[type=number]')
+.forEach(function(input)
+{
+    input.addEventListener('wheel', function(e)
+    {
+        e.preventDefault();
+    });
+});
+
+document.getElementById("certificate").addEventListener("change", function(){
+
+    let file = this.files[0];
+
+    if(!file) return;
+
+    let allowed = [
+        "application/pdf",
+        "image/jpeg",
+        "image/png"
+    ];
+
+    if(!allowed.includes(file.type))
+    {
+        this.setCustomValidity(
+        "Only PDF, JPG, JPEG and PNG files are allowed");
+    }
+    else
+    {
+        this.setCustomValidity("");
+    }
+
+});
+</script>
+<script>
+let countdown = 30;
+let timer;
+function sendOTP()
+{
+    var email =
+    document.getElementById("email").value;
+
+    if(email=="")
+    {
+        alert("Enter Email");
+        return;
+    }
+
+    fetch("send_otp.php",
+    {
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/x-www-form-urlencoded"
+        },
+
+        body:"email="+encodeURIComponent(email)
+
+    })
+
+    .then(res=>res.text())
+
+   .then(data=>{
+
+    console.log(data);
+
+    alert(data);
+
+    if(data.trim()=="OTP Sent")
+    {
+        startTimer();
+    }
+
+	})
+    .catch(error=>{
+
+        console.log(error);
+        alert(error);
+    });
+
+}
+function verifyOTP()
+{
+    var otp = document.getElementById("otp").value;
+
+    var email = document.getElementById("email").value;
+
+    fetch("verify_otp.php",
+    {
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/x-www-form-urlencoded"
+        },
+
+        body:
+        "email="+encodeURIComponent(email)+
+        "&otp="+encodeURIComponent(otp)
+
+    })
+
+    .then(res => res.text())
+
+    .then(data => {
+
+        if(data.trim() == "Verified")
+        {
+            clearInterval(timer);
+            let btn = document.getElementById("verifyBtn");
+
+            btn.innerHTML = "✅ Verified";
+
+            btn.classList.add("verified");
+
+            btn.disabled = true;
+
+            
+            document.getElementById("sendBtn").style.display = "none";
+            document.getElementById("resendBtn").style.display = "none";
+            document.getElementById("registerBtn").disabled = false;
+
+        }
+        else
+        {
+            alert(data);
+        }
+
+    });
+
+}
+function startTimer()
+{
+    let btn = document.getElementById("resendBtn");
+
+    btn.disabled = true;
+	document.getElementById("sendBtn").disabled = true;
+    countdown = 30;
+
+    btn.innerHTML = "Resend OTP (" + countdown + "s)";
+
+    clearInterval(timer);
+
+    timer = setInterval(function(){
+
+        countdown--;
+
+        btn.innerHTML = "Resend OTP (" + countdown + "s)";
+
+        if(countdown <= 0)
+        {
+            clearInterval(timer);
+
+            btn.disabled = false;
+			document.getElementById("sendBtn").disabled = false;
+            btn.innerHTML = "Resend OTP";
+        }
+
+    },1000);
+}
+function resendOTP()
+{
+    sendOTP();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Resources - WE HELP</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    background:white;
+    padding:18px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* LOGO */
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo img{
+    width:55px;
+}
+
+.logo h2{
+    color:#ff7a00;
+    font-size:28px;
+}
+
+/* NAV */
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#003344;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#ff7a00;
+}
+
+/* ================= TITLE ================= */
+
+.title{
+    text-align:center;
+    padding:50px 20px 20px;
+}
+
+.title h1{
+    font-size:48px;
+    color:#003344;
+    margin-bottom:10px;
+}
+
+.title p{
+    font-size:22px;
+    color:#555;
+}
+
+/* ================= CARDS ================= */
+
+.container{
+    width:100%;
+    padding:50px;
+    display:flex;
+    justify-content:center;
+    gap:35px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:240px;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+}
+
+.card h3{
+    padding:20px 20px 10px;
+    color:#003344;
+    font-size:28px;
+}
+
+.card p{
+    padding:0 20px 10px;
+    color:#555;
+    font-size:18px;
+    line-height:1.6;
+}
+
+/* REGISTER BUTTON */
+.register-btn{
+    display:block;
+    margin:15px 20px 25px;
+    text-align:center;
+    padding:12px;
+    background:#ff7a00;
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    border-radius:30px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.register-btn:hover{
+    background:#003344;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#003344;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+    font-size:18px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+header{
+    flex-direction:column;
+    gap:15px;
+}
+
+nav ul{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.title h1{
+    font-size:36px;
+}
+
+.title p{
+    font-size:18px;
+}
+
+.container{
+    padding:20px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+<div class="logo">
+    <img src="logo.jpeg" alt="logo">
+    <h2>WE HELP</h2>
+</div>
+
+<nav>
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About Us</a></li>
+<li><a href="resources.html">Resources</a></li>
+<li><a href="feedback.html">Feedback</a></li>
+
+<!-- ✅ FIXED LOGIN LINK -->
+<li><a href="index.html#services">Login</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<!-- ================= TITLE ================= -->
+
+<div class="title">
+
+<h1>Our Services</h1>
+
+<p>
+Helping people through food donation, elderly care, free education and technical resource support.</p>
+
+</div>
+
+<!-- ================= CARDS ================= -->
+
+<div class="container">
+
+<!-- FOOD DONATION -->
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1593113630400-ea4288922497?auto=format&fit=crop&w=1200&q=80">
+
+<h3>Food Donation</h3>
+
+<p>Providing food support to poor families, orphanages and needy people.</p>
+
+<a href="food_portal.html" class="register-btn">
+Register/ Login
+</a>
+
+
+</div>
+
+<!-- OLD AGE CARE -->
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1200&q=80">
+
+<h3>Old Age Care</h3>
+
+<p>Helping elderly people with caretakers, nursing support and healthcare.</p>
+
+<a href="eldercare_portal.html" class="register-btn">Register/ Login
+</a>
+
+</div>
+
+<!-- FREE EDUCATION -->
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80">
+
+<h3>Free Education</h3>
+
+<p>Supporting poor students and government school children with education.</p>
+
+<a href="education_portal.html" class="register-btn">
+Register/ Login
+</a>
+
+</div>
+<!-- TECHNICAL RESOURCE -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="Technical Resource">
+
+<h3>Technical Resource</h3>
+
+<p>
+AI-powered matching for plumbers,
+electricians and carpenters based on
+location, time, budget and experience.
+</p>
+
+<a href="technical_resource_registration.html"
+class="register-btn">
+
+Register/ Login
+
+</a>
+
+</div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<p>© 2026 WE HELP | All Rights Reserved</p>
+
+</footer>
+
+</body>
+</html>

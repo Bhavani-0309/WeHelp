@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>User Registration</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+
+    background-image:
+
+    linear-gradient(
+    rgba(0,0,0,0.55),
+    rgba(0,0,0,0.55)
+    ),
+
+    url("technical_resource.jpeg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:30px;
+}
+
+.container{
+
+    width:650px;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(6px);
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+h1{
+
+    text-align:center;
+
+    color:#ffb000;
+
+    margin-bottom:30px;
+}
+
+label{
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+}
+
+input,
+textarea,
+select{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:8px;
+
+    margin-bottom:18px;
+
+    border:none;
+
+    border-radius:5px;
+
+    font-size:16px;
+}
+
+textarea{
+
+    resize:none;
+
+    height:100px;
+}
+
+.row{
+
+    display:flex;
+
+    gap:15px;
+}
+
+.row input{
+
+    width:100%;
+}
+
+button{
+
+    width:100%;
+
+    padding:15px;
+
+    background:#b67a00;
+
+    color:white;
+
+    border:none;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    font-weight:bold;
+}
+
+button:hover{
+
+    background:#ff9900;
+}
+
+.login{
+
+    text-align:center;
+
+    margin-top:20px;
+}
+
+.login p{
+
+    color:white;
+}
+
+.login a{
+
+    color:#ffb000;
+
+    text-decoration:none;
+
+    font-weight:bold;
+}
+
+.login a:hover{
+
+    color:#ff9900;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>User Registration</h1>
+
+<form action="user_register.php" method="POST">
+
+<label>Name</label>
+
+<input type="text" name="name" required>
+
+<label>Location</label>
+
+<textarea name="location" required></textarea>
+
+<label>Required Service</label>
+
+<select name="service_type" required>
+
+<option value="">
+Select Service
+</option>
+
+<option value="Plumber">
+Plumber
+</option>
+
+<option value="Electrician">
+Electrician
+</option>
+
+<option value="Carpenter">
+Carpenter
+</option>
+
+</select>
+
+<label>E-mail</label>
+
+<input type="email" name="email" required>
+
+<label>Password</label>
+
+<input type="password" name="password" required>
+
+<label>Contact Number</label>
+
+<input
+type="text"
+name="phone"
+pattern="[0-9]{10}"
+maxlength="10"
+required>
+
+<label>Required Date</label>
+
+<input type="date"
+name="required_date"
+required>
+
+<label>Required From Time</label>
+
+<div class="row">
+
+<select name="from_hour">
+<option>01</option>
+<option>02</option>
+<option>03</option>
+<option>04</option>
+<option>05</option>
+<option>06</option>
+<option>07</option>
+<option>08</option>
+<option>09</option>
+<option>10</option>
+<option>11</option>
+<option>12</option>
+</select>
+
+<select name="from_minute">
+<option>00</option>
+<option>15</option>
+<option>30</option>
+<option>45</option>
+</select>
+
+<select name="from_ampm">
+<option>AM</option>
+<option>PM</option>
+</select>
+
+</div>
+
+<br>
+
+<label>Required To Time</label>
+
+<div class="row">
+
+<select name="to_hour">
+<option>01</option>
+<option>02</option>
+<option>03</option>
+<option>04</option>
+<option>05</option>
+<option>06</option>
+<option>07</option>
+<option>08</option>
+<option>09</option>
+<option>10</option>
+<option>11</option>
+<option>12</option>
+</select>
+
+<select name="to_minute">
+<option>00</option>
+<option>15</option>
+<option>30</option>
+<option>45</option>
+</select>
+
+<select name="to_ampm">
+<option>AM</option>
+<option>PM</option>
+</select>
+
+</div>
+<label>
+Budget (Per Hour)
+</label>
+
+<div class="row">
+
+<input
+type="number"
+name="min_budget"
+placeholder="Minimum Amount (₹)"
+required>
+
+<input
+type="number"
+name="max_budget"
+placeholder="Maximum Amount (₹)"
+required>
+
+</div>
+
+<label>Need Level</label>
+
+<select
+name="need_level"
+required>
+
+<option value="">
+Select Need Level
+</option>
+
+
+<option value="Emergency">
+Emergency
+</option>
+
+<option value="Non-Emergency">
+Non-Emergency
+</option>
+
+</select>
+
+
+<label>
+Problem Description
+</label>
+
+<textarea
+name="problem_description"
+required>
+</textarea>
+
+<button type="submit">
+
+Register
+
+</button>
+
+</form>
+
+<div class="login">
+
+<p>
+
+Already Registered?
+
+<a href="user_login.html">
+
+Login Here
+
+</a>
+
+</p>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

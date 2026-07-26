@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Trainer Registration</title>
+
+<link rel="stylesheet" href="style_trainer.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+Trainer Registration
+</h1>
+
+<form action="trainer_register.php"
+method="POST"
+enctype="multipart/form-data">
+
+<label>Name:</label>
+<input type="text" name="name" placeholder="Enter your name" required>
+<label>Skills:</label>
+
+<select name="skills" id="skills" onchange="changeSubjects()" required>
+
+<option value="">Select Skill</option>
+
+<option value="Teaching">Teaching</option>
+
+<option value="Sports">Sports</option>
+
+</select>
+
+<label>Subject / Training:</label>
+
+<select name="subject" id="subject" required>
+
+<option value="">Select Skill First</option>
+
+</select>
+<br><br>
+<label>Qualification:</label>
+<input type="text" name="qualification" placeholder="e.g. B.Ed" required>
+
+<label>Location:</label>
+<input type="text" name="location" placeholder="Enter your location" required>
+
+<label>Duration (Days):</label>
+
+<input
+type="number"
+name="duration"
+placeholder="Number of Days"
+required>
+
+<label>Available Timing:</label>
+
+<div style="display:flex;gap:10px;">
+
+<input
+type="time"
+name="start_time"
+required>
+
+<select name="start_period" required>
+<option>AM</option>
+<option>PM</option>
+</select>
+
+</div>
+
+<br>
+
+<p style="color:white;text-align:center;">
+TO
+</p>
+
+<br>
+
+<div style="display:flex;gap:10px;">
+
+<input
+type="time"
+name="end_time"
+required>
+
+<select name="end_period" required>
+<option>AM</option>
+<option>PM</option>
+</select>
+
+</div>
+<br><br>
+<label>Preference (Online/Offline):</label><br>
+<select name="mode" required>
+    <option value="">Select Mode</option>
+    <option>Online</option>
+    <option>Offline</option>
+</select>
+<br>
+<br>
+<label>Experience:</label>
+<input type="text" name="experience" placeholder="e.g. 2 years" required>
+
+<label>Email </label>
+<input
+type="email"
+name="email"
+id="email"
+required>
+<button
+type="button"
+id="sendBtn"
+onclick="sendOTP()">
+
+Send OTP
+
+</button>
+
+<br><br>
+
+<label>Enter OTP</label>
+
+<input
+type="text"
+id="otp">
+
+<button
+type="button"
+id="verifyBtn"
+onclick="verifyOTP()">
+
+Verify OTP
+
+</button>
+<button
+type="button"
+id="resendBtn"
+onclick="resendOTP()"
+disabled>
+
+Resend OTP (30s)
+
+</button>
+
+<script>
+document.getElementById("email").addEventListener("input", function () {
+
+    let email = this.value;
+
+    let gmailPattern = /^[A-Za-z0-9._%+-]+@gmail\.com$/;
+
+    if (!gmailPattern.test(email)) {
+        this.setCustomValidity(
+            "Enter a valid Gmail address (example: abc@gmail.com)"
+        );
+    } else {
+        this.setCustomValidity("");
+    }
+
+});
+</script>
+
+<label>Password:</label>
+<input type="password" name="password" placeholder="Enter password" required>
+
+
+<label>Contact Number:</label>
+
+<input
+type="tel"
+name="contact"
+placeholder="Enter phone number"
+pattern="[0-9]{10}"
+required>
+
+<small style="color:white;">
+
+Enter 10 digit number
+</small>
+<br> <br>
+<label>Certificate:</label>
+
+<input
+type="file"
+name="certificate"
+id="certificate"
+accept=".jpg,.jpeg,.png"
+required>
+
+<small style="color:white;">
+Only JPG, JPEG and PNG files allowed
+</small>
+<button
+type="submit"
+id="registerBtn"
+disabled>
+
+Register
+
+</button>
+</form>
+
+<br>
+
+<p style="
+text-align:center;
+color:white;
+">
+
+Already Registered?
+
+</p>
+
+<br>
+
+<a href="trainer_login.html">
+
+<button>
+Login Now
+</button>
+
+</a>
+
+</div>
+
+<script>
+
+function changeSubjects()
+{
+    var skill =
+    document.getElementById("skills").value;
+
+    var subject =
+    document.getElementById("subject");
+
+    subject.innerHTML = "";
+
+    if(skill == "Teaching")
+    {
+        subject.innerHTML = `
+
+        <option value="">
+        Select Subject
+        </option>
+
+        <option>Physics</option>
+
+        <option>Maths</option>
+
+        <option>Chemistry</option>
+
+        <option>English</option>
+
+        <option>Telugu</option>
+
+        <option>Science</option>
+
+        <option>Social Studies</option>
+
+        `;
+    }
+
+    else if(skill == "Sports")
+    {
+        subject.innerHTML = `
+
+        <option value="">
+        Select Sport
+        </option>
+
+        <option>Kho Kho</option>
+
+        <option>Badminton</option>
+
+        <option>Throwball</option>
+
+        <option>Football</option>
+
+        <option>Volleyball</option>
+
+        <option>Hockey</option>
+
+        <option>Cricket</option>
+
+        <option>Kabaddi</option>
+
+        <option>Other Sports</option>
+
+        `;
+    }
+}
+document.getElementById("certificate").addEventListener("change", function(){
+
+    let file = this.files[0];
+
+    if(!file) return;
+
+    let allowed = [
+        "image/jpeg",
+        "image/png"
+    ];
+
+    if(!allowed.includes(file.type))
+    {
+        this.setCustomValidity(
+        "Only JPG, JPEG and PNG certificates are allowed");
+    }
+    else
+    {
+        this.setCustomValidity("");
+    }
+
+});
+
+</script>
+<script>
+let countdown = 30;
+let timer;
+function sendOTP()
+{
+    var email =
+    document.getElementById("email").value;
+
+    if(email=="")
+    {
+        alert("Enter Email");
+        return;
+    }
+
+    fetch("send_otp.php",
+    {
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/x-www-form-urlencoded"
+        },
+
+        body:"email="+encodeURIComponent(email)
+
+    })
+
+    .then(res=>res.text())
+
+   .then(data=>{
+
+    console.log(data);
+
+    alert(data);
+
+    if(data.trim()=="OTP Sent")
+    {
+        startTimer();
+    }
+
+	})
+    .catch(error=>{
+
+        console.log(error);
+        alert(error);
+    });
+
+}
+function verifyOTP()
+{
+    var otp = document.getElementById("otp").value;
+
+    var email = document.getElementById("email").value;
+
+    fetch("verify_otp.php",
+    {
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/x-www-form-urlencoded"
+        },
+
+        body:
+        "email="+encodeURIComponent(email)+
+        "&otp="+encodeURIComponent(otp)
+
+    })
+
+    .then(res => res.text())
+
+    .then(data => {
+
+        if(data.trim() == "Verified")
+        {
+            clearInterval(timer);
+            let btn = document.getElementById("verifyBtn");
+
+            btn.innerHTML = "✅ Verified";
+
+            btn.classList.add("verified");
+
+            btn.disabled = true;
+
+            
+            document.getElementById("sendBtn").style.display = "none";
+            document.getElementById("resendBtn").style.display = "none";
+            document.getElementById("registerBtn").disabled = false;
+
+        }
+        else
+        {
+            alert(data);
+        }
+
+    });
+
+}
+function startTimer()
+{
+    let btn = document.getElementById("resendBtn");
+
+    btn.disabled = true;
+	document.getElementById("sendBtn").disabled = true;
+    countdown = 30;
+
+    btn.innerHTML = "Resend OTP (" + countdown + "s)";
+
+    clearInterval(timer);
+
+    timer = setInterval(function(){
+
+        countdown--;
+
+        btn.innerHTML = "Resend OTP (" + countdown + "s)";
+
+        if(countdown <= 0)
+        {
+            clearInterval(timer);
+
+            btn.disabled = false;
+			document.getElementById("sendBtn").disabled = false;
+            btn.innerHTML = "Resend OTP";
+        }
+
+    },1000);
+}
+function resendOTP()
+{
+    sendOTP();
+}
+</script>
+</body>
+</html>

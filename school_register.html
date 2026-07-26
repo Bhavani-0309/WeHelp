@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>School Registration</title>
+
+<link rel="stylesheet" href="style_trainer.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+School Registration
+</h1>
+
+<form action="school_register.php" method="POST">
+
+
+<label>School Name:</label>
+<input
+type="text"
+name="school_name"
+placeholder="Enter school name"
+required>
+
+<label>Address:</label>
+<input
+type="text"
+name="address"
+placeholder="Enter address"
+required>
+
+<label>Email:</label>
+<input
+ty<input
+type="text"
+name="email"
+id="email"
+placeholder="Enter gmail address"
+required>
+
+<script>
+document.getElementById("email").addEventListener("input", function () {
+
+    let email = this.value;
+
+    let gmailPattern = /^[A-Za-z0-9._%+-]+@gmail\.com$/;
+
+    if (!gmailPattern.test(email)) {
+        this.setCustomValidity(
+            "Enter a valid Gmail address (example: abc@gmail.com)"
+        );
+    } else {
+        this.setCustomValidity("");
+    }
+
+});
+</script>
+
+
+<label>Password:</label>
+<input
+type="password"
+name="password"
+placeholder="Enter password"
+required>
+
+<label>Contact Number:</label>
+<input
+type="tel"
+name="contact"
+placeholder="Enter phone number"
+pattern="[0-9]{10}"
+required>
+<small style="color:white;">
+Enter 10 digit number
+</small><br><br>
+<label>Skills Wanted:</label>
+
+<select
+name="skills"
+id="skills"
+onchange="changeSubjects()"
+required>
+
+<option value="">
+Select Skill
+</option>
+
+<option value="Teaching">
+Teaching
+</option>
+
+<option value="Sports">
+Sports
+</option>
+
+</select>
+
+
+<br><br>
+
+<label>Subject / Sport Needed:</label>
+
+<select
+name="subject"
+id="subject"
+required>
+
+<option value="">
+Select Skill First
+</option>
+
+</select>
+
+<label>Category:</label>
+
+<select name="category" required>
+
+<option value="">
+Select Category
+</option>
+
+<option>Elementary</option>
+<option>High School</option>
+<option>Other Trainings</option>
+
+</select>
+
+<label>Preference (Online/Offline):</label>
+
+<select name="mode" required>
+
+<option value="">
+Select Mode
+</option>
+
+<option>Online</option>
+<option>Offline</option>
+
+</select>
+
+<label>Duration (in Days):</label>
+
+<input
+type="number"
+name="duration"
+placeholder="e.g. 30"
+required>
+
+<label>Available Timing:</label>
+
+<div style="display:flex;gap:10px;">
+
+<input
+type="time"
+name="start_time"
+required>
+
+<select name="start_period" required>
+<option>AM</option>
+<option>PM</option>
+</select>
+
+</div>
+
+<br>
+
+<p style="color:white;text-align:center;">
+TO
+</p>
+
+<br>
+
+<div style="display:flex;gap:10px;">
+
+<input
+type="time"
+name="end_time"
+required>
+
+<select name="end_period" required>
+<option>AM</option>
+<option>PM</option>
+</select>
+
+</div>
+<br><br>
+<button type="submit">
+Register
+</button>
+
+</form>
+
+<br>
+
+<p style="
+text-align:center;
+color:white;
+">
+
+Already Registered?
+
+</p>
+
+<br>
+
+<a href="school_login.html">
+
+<button>
+Login Now
+</button>
+
+</a>
+
+</div>
+<script>
+
+function changeSubjects()
+{
+    var skill =
+    document.getElementById("skills").value;
+
+    var subject =
+    document.getElementById("subject");
+
+    subject.innerHTML = "";
+
+    if(skill == "Teaching")
+    {
+        subject.innerHTML = `
+
+        <option value="">
+        Select Subject
+        </option>
+
+        <option>Physics</option>
+        <option>Maths</option>
+        <option>Chemistry</option>
+        <option>English</option>
+        <option>Telugu</option>
+        <option>Science</option>
+        <option>Social Studies</option>
+
+        `;
+    }
+
+    else if(skill == "Sports")
+    {
+        subject.innerHTML = `
+
+        <option value="">
+        Select Sport
+        </option>
+
+        <option>Kho Kho</option>
+        <option>Badminton</option>
+        <option>Throwball</option>
+        <option>Football</option>
+        <option>Volleyball</option>
+        <option>Hockey</option>
+        <option>Cricket</option>
+        <option>Kabaddi</option>
+        <option>Other Sports</option>
+
+        `;
+    }
+}
+
+</script>
+</body>
+</html>

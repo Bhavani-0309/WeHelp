@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Home Care Service Login</title>
+
+<link rel="stylesheet" href="style_form.css">
+
+</head>
+
+<body>
+<style>
+    body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    margin:0;
+
+    background-image:
+    linear-gradient(
+    rgba(0,0,0,0.55),
+    rgba(0,0,0,0.55)
+    ),
+    url("volunteer.jpeg");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    font-family:Arial,sans-serif;
+}
+</style>
+<div class="container">
+
+<h1>
+🏥 Home Care Service Login
+</h1>
+
+<form action="homecare_service_login.php"
+method="POST">
+
+<label>Email:</label>
+
+<input
+type="email"
+name="email"
+required>
+
+<label>Password:</label>
+
+<input
+type="password"
+name="password"
+required>
+
+<button type="submit">
+Login
+</button>
+
+</form>
+
+<br>
+
+<p style="text-align:center;color:white;">
+
+Don't have an account?
+
+</p>
+
+<br>
+
+<a href="homecare_service_register.html">
+
+<button>
+Sign Up
+</button>
+
+</a>
+
+</div>
+
+</body>
+</html>

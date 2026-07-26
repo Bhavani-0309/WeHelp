@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>NGO Registration</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+
+    background-image:
+
+    linear-gradient(
+    rgba(0,0,0,0.55),
+    rgba(0,0,0,0.55)
+    ),
+
+    url("food.jpeg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:30px;
+}
+
+.container{
+
+    width:600px;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(6px);
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+h1{
+
+    text-align:center;
+
+    color:#ffb000;
+
+    margin-bottom:30px;
+}
+
+label{
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+}
+
+input,
+textarea{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:8px;
+
+    margin-bottom:18px;
+
+    border:none;
+
+    border-radius:5px;
+
+    font-size:16px;
+}
+
+textarea{
+
+    resize:none;
+
+    height:100px;
+}
+
+button{
+
+    width:100%;
+
+    padding:15px;
+
+    background:#b67a00;
+
+    color:white;
+
+    border:none;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    font-weight:bold;
+}
+
+button:hover{
+
+    background:#ff9900;
+}
+#verifyBtn.verified{
+    background:#28a745;
+}
+
+#verifyBtn.verified:hover{
+    background:#28a745;
+}
+#resendBtn{
+    background:#666;
+    margin-top:10px;
+}
+
+#resendBtn:disabled{
+    background:#888;
+    cursor:not-allowed;
+}
+.login{
+
+    text-align:center;
+
+    margin-top:20px;
+}
+
+.login p{
+
+    color:white;
+}
+
+.login a{
+
+    color:#ffb000;
+
+    text-decoration:none;
+
+    font-weight:bold;
+}
+
+.login a:hover{
+
+    color:#ff9900;
+}
+
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>NGO Registration</h1>
+
+<form action="ngo_register.php"
+method="POST"
+enctype="multipart/form-data">
+
+<label>NGO Name</label>
+
+<input type="text" name="ngo_name" required>
+
+<label>Contact Person</label>
+
+<input type="text" name="contact_person" required>
+
+<label>Phone Number</label>
+
+<input
+type="text"
+name="phone"
+id="phone"
+pattern="[0-9]{10}"
+maxlength="10"
+required>
+
+<label>Email </label>
+<input
+type="email"
+name="email"
+id="email"
+required>
+<button
+type="button"
+id="sendBtn"
+onclick="sendOTP()">
+
+Send OTP
+
+</button>
+
+<br><br>
+
+<label>Enter OTP</label>
+
+<input
+type="text"
+id="otp">
+
+<button
+type="button"
+id="verifyBtn"
+onclick="verifyOTP()">
+
+Verify OTP
+
+</button>
+<button
+type="button"
+id="resendBtn"
+onclick="resendOTP()"
+disabled>
+
+Resend OTP (30s)
+
+</button>
+
+<label>Address</label>
+
+<textarea name="address" required></textarea>
+
+<label>
+Upload NGO Registration Certificate
+</label>
+
+<input
+type="file"
+name="ngo_document"
+required>
+
+<label>Password</label>
+
+<input type="password" name="password" required>
+
+
+
+<button
+type="submit"
+id="registerBtn"
+disabled>
+
+Register
+
+</button>
+
+</form>
+
+<div class="login">
+
+<p>
+
+Already Registered?
+
+<a href="ngo_login.html">
+
+Login Here
+
+</a>
+
+</p>
+
+</div>
+
+</div>
+<script>
+let countdown = 30;
+let timer;
+function sendOTP()
+{
+    var email =
+    document.getElementById("email").value;
+
+    if(email=="")
+    {
+        alert("Enter Email");
+        return;
+    }
+
+    fetch("send_otp.php",
+    {
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/x-www-form-urlencoded"
+        },
+
+        body:"email="+encodeURIComponent(email)
+
+    })
+
+    .then(res=>res.text())
+
+   .then(data=>{
+
+    console.log(data);
+
+    alert(data);
+
+    if(data.trim()=="OTP Sent")
+    {
+        startTimer();
+    }
+
+	})
+    .catch(error=>{
+
+        console.log(error);
+        alert(error);
+    });
+
+}
+function verifyOTP()
+{
+    var otp = document.getElementById("otp").value;
+
+    var email = document.getElementById("email").value;
+
+    fetch("verify_otp.php",
+    {
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/x-www-form-urlencoded"
+        },
+
+        body:
+        "email="+encodeURIComponent(email)+
+        "&otp="+encodeURIComponent(otp)
+
+    })
+
+    .then(res => res.text())
+
+    .then(data => {
+
+        if(data.trim() == "Verified")
+        {
+            clearInterval(timer);
+            let btn = document.getElementById("verifyBtn");
+
+            btn.innerHTML = "✅ Verified";
+
+            btn.classList.add("verified");
+
+            btn.disabled = true;
+
+            
+            document.getElementById("sendBtn").style.display = "none";
+            document.getElementById("resendBtn").style.display = "none";
+            document.getElementById("registerBtn").disabled = false;
+
+        }
+        else
+        {
+            alert(data);
+        }
+
+    });
+
+}
+function startTimer()
+{
+    let btn = document.getElementById("resendBtn");
+
+    btn.disabled = true;
+	document.getElementById("sendBtn").disabled = true;
+    countdown = 30;
+
+    btn.innerHTML = "Resend OTP (" + countdown + "s)";
+
+    clearInterval(timer);
+
+    timer = setInterval(function(){
+
+        countdown--;
+
+        btn.innerHTML = "Resend OTP (" + countdown + "s)";
+
+        if(countdown <= 0)
+        {
+            clearInterval(timer);
+
+            btn.disabled = false;
+			document.getElementById("sendBtn").disabled = false;
+            btn.innerHTML = "Resend OTP";
+        }
+
+    },1000);
+}
+function resendOTP()
+{
+    sendOTP();
+}
+</script>
+
+</body>
+
+</html>

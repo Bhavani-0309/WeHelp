@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Volunteer Registration</title>
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+
+    background-image:
+
+    linear-gradient(
+    rgba(0,0,0,0.55),
+    rgba(0,0,0,0.55)
+    ),
+
+    url("food.jpeg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:30px;
+}
+
+.container{
+
+    width:600px;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(6px);
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+h1{
+
+    text-align:center;
+
+    color:#ffb000;
+
+    margin-bottom:30px;
+}
+
+input{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:8px;
+
+    margin-bottom:18px;
+
+    border:none;
+
+    border-radius:5px;
+
+    font-size:16px;
+}
+
+button{
+
+    width:100%;
+
+    padding:15px;
+
+    background:#b67a00;
+
+    color:white;
+
+    border:none;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    font-weight:bold;
+}
+
+button:hover{
+
+    background:#ff9900;
+}
+
+.login{
+
+    text-align:center;
+
+    margin-top:20px;
+}
+
+.login p{
+
+    color:white;
+}
+
+.login a{
+
+    color:#ffb000;
+
+    text-decoration:none;
+
+    font-weight:bold;
+}
+
+.login a:hover{
+
+    color:#ff9900;
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>Volunteer Registration</h1>
+
+<form action="volunteer_register.php" method="POST">
+
+<input type="text" name="name" placeholder="Name" required>
+<br><br>
+<input
+type="text"
+name="phone"
+placeholder="Phone"
+pattern="[0-9]{10}"
+maxlength="10"
+required>
+<br><br>
+<input
+type="email"
+name="email"
+placeholder="Email"
+required>
+<br><br>
+<input type="text" name="location" placeholder="Location" required>
+<br><br>
+
+<input type="text" name="vehicle_type" placeholder="Vehicle Type" required>
+<br><br>
+<label>Available From Time</label>
+
+<div style="display:flex;gap:10px;">
+
+<select name="from_hour" required>
+<option value="01">01</option>
+<option value="02">02</option>
+<option value="03">03</option>
+<option value="04">04</option>
+<option value="05">05</option>
+<option value="06">06</option>
+<option value="07">07</option>
+<option value="08">08</option>
+<option value="09">09</option>
+<option value="10">10</option>
+<option value="11">11</option>
+<option value="12">12</option>
+</select>
+
+<select name="from_minute" required>
+<option value="00">00</option>
+<option value="15">15</option>
+<option value="30">30</option>
+<option value="45">45</option>
+</select>
+
+<select name="from_ampm" required>
+<option value="AM">AM</option>
+<option value="PM">PM</option>
+</select>
+
+</div>
+
+<br><br>
+
+<label>Available To Time</label>
+
+<div style="display:flex;gap:10px;">
+
+<select name="to_hour" required>
+<option value="01">01</option>
+<option value="02">02</option>
+<option value="03">03</option>
+<option value="04">04</option>
+<option value="05">05</option>
+<option value="06">06</option>
+<option value="07">07</option>
+<option value="08">08</option>
+<option value="09">09</option>
+<option value="10">10</option>
+<option value="11">11</option>
+<option value="12">12</option>
+</select>
+
+<select name="to_minute" required>
+<option value="00">00</option>
+<option value="15">15</option>
+<option value="30">30</option>
+<option value="45">45</option>
+</select>
+
+<select name="to_ampm" required>
+<option value="AM">AM</option>
+<option value="PM">PM</option>
+</select>
+
+</div>
+
+<br><br>
+<input type="password" name="password" placeholder="Password" required>
+<br><br>
+
+<button type="submit">
+Register
+</button>
+
+</form>
+<div class="login">
+
+<p>
+
+Already Registered?
+
+<a href="volunteer_login.html">
+
+Login Here
+
+</a>
+
+</p>
+
+</div>
+</div>
+</body>
+</html>

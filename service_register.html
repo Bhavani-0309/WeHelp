@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Service Support Registration</title>
+<link rel="stylesheet" href="style_form.css">
+</head>
+
+<body>
+<div class="container">
+<h1> Service Support Registration</h1>
+
+
+<form action="service_register.php"
+method="POST"
+enctype="multipart/form-data">
+<label>Name:</label><br>
+<input type="text" name="name" required>
+
+<br><br>
+<label>Age:</label><br>
+
+<input
+type="number"
+name="age"
+required>
+
+<br><br>
+
+<label>Gender:</label><br>
+
+<select name="gender" required>
+
+<option value="">
+Select Gender
+</option>
+
+<option>
+Male
+</option>
+
+<option>
+Female
+</option>
+
+</select>
+
+<br><br>
+<label>Location:</label><br>
+<input type="text" name="location" required>
+
+<br><br>
+
+<label>Email:</label><br>
+<input type="email" name="email" required>
+
+<br><br>
+
+<label>Set Password:</label><br>
+<input type="password" name="password" required>
+
+<br><br>
+
+<label>Contact:</label><br>
+<input type="text" name="contact" required>
+
+<br><br>
+<label>Work Preference:</label><br>
+
+<select name="work_preference" id="work_preference" onchange="toggleBudget()" required>
+
+<option value="">
+Select
+</option>
+
+<option value="Community Service">
+Community Service (NGO / Organization)
+</option>
+
+<option value="Paid Home Care">
+Paid Home Care Services
+</option>
+
+</select>
+
+<br><br>
+<label>Registered Service:</label><br>
+
+<select name="service_type" required>
+
+<option value="">
+Select
+</option>
+
+<option>
+Care Taker
+</option>
+
+<option>
+Nursing
+</option>
+
+</select>
+
+<br><br>
+<label>Duration Available (Days):</label><br>
+
+<input
+type="number"
+name="duration"
+required>
+
+<br><br>
+<label>Available Timings:</label><br>
+
+<select name="timing" required>
+
+<option value="">
+Select Timing
+</option>
+
+<option>
+Morning
+</option>
+
+<option>
+Afternoon
+</option>
+
+<option>
+Night
+</option>
+
+<option>
+Full Day
+</option>
+
+</select>
+
+<br><br>
+
+<div id="budgetSection" style="display:none;">
+
+<label style="
+color:white;
+font-size:20px;
+font-weight:bold;
+">
+Budget Per Day
+</label>
+
+<div style="
+display:flex;
+align-items:center;
+gap:20px;
+margin-top:10px;
+">
+
+<input
+type="number"
+name="min_salary"
+id="min_salary"
+placeholder="Min Budget"
+min="1">
+
+<span style="
+font-size:25px;
+font-weight:bold;
+color:white;
+">
+-
+</span>
+
+<input
+type="number"
+name="max_salary"
+id="max_salary"
+placeholder="Max Budget"
+min="1">
+
+</div>
+
+<br><br>
+
+</div>
+<label>Qualification:</label><br>
+<input type="text"
+name="qualification"
+required>
+
+<br><br>
+
+<label>Certificate Proof:</label><br>
+
+<input type="file"
+name="certificate" required>
+
+<br><br>
+
+<label>Experience:</label><br>
+
+<input type="text"
+name="experience"
+required>
+
+<br><br>
+
+<button type="submit">
+Register
+</button>
+
+</form>
+</div>
+  <script>
+
+function toggleBudget()
+{
+    var work =
+    document.getElementById("work_preference").value;
+
+    if(work == "Paid Home Care")
+    {
+        document.getElementById(
+        "budgetSection"
+        ).style.display = "block";
+    }
+    else
+    {
+        document.getElementById(
+        "budgetSection"
+        ).style.display = "none";
+
+        document.getElementsByName(
+        "min_salary"
+        )[0].value = "";
+
+        document.getElementsByName(
+        "max_salary"
+        )[0].value = "";
+    }
+}
+
+document.querySelectorAll('input[type=number]')
+.forEach(function(input)
+{
+    input.addEventListener('wheel', function(e)
+    {
+        e.preventDefault();
+    });
+});
+
+</script>
+
+
+</body>
+</html>

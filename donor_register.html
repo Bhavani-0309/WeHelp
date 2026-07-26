@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+
+<script>
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+
+OneSignalDeferred.push(async function(OneSignal) {
+
+  await OneSignal.init({
+    appId: "eff9a8e0-4dae-4565-8eb8-25e490f3e0a0",
+  });
+
+});
+</script>
+
+<title>Donor Registration</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f2f2f2;
+    margin:0;
+    padding:0;
+}
+
+.container{
+    width:500px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0px 0px 10px gray;
+}
+
+h1{
+    text-align:center;
+    color:green;
+    margin-bottom:30px;
+}
+
+input,
+textarea{
+
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:20px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:16px;
+}
+
+button{
+
+    width:100%;
+    padding:15px;
+    background:green;
+    color:white;
+    border:none;
+    font-size:20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:darkgreen;
+}
+
+a{
+    color:green;
+    text-decoration:none;
+}
+
+.login{
+    text-align:center;
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Donor Registration</h1>
+
+<form action="donor_register.php" method="POST">
+
+
+<label>Full Name</label>
+
+<input type="text" name="name" required>
+
+<label>Phone Number</label>
+
+<input type="text" name="phone" required>
+
+<label>Email</label>
+
+<input type="email" name="email" required>
+
+<label>Address</label>
+
+<textarea name="address" required></textarea>
+
+<label>Password</label>
+
+<input type="password" name="password" required>
+
+<button type="submit">
+
+Register
+
+</button>
+
+</form>
+
+<div class="login">
+
+<p>
+
+Already Registered?
+
+<a href="donor_login.html">
+
+Login Here
+
+</a>
+
+</p>
+
+</div>
+
+</div>
+ 
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,97 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+
+    background-image:
+
+    linear-gradient(
+    rgba(0,0,0,0.55),
+    rgba(0,0,0,0.55)
+    ),
+
+    url("food.jpeg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:30px;
+}
+
+.container{
+
+    width:800px;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(6px);
+
+    padding:40px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+h1{
+
+    color:#ffb000;
+
+    font-size:50px;
+
+    margin-bottom:30px;
+}
+
+h2{
+
+    color:white;
+
+    margin-top:25px;
+
+    margin-bottom:20px;
+}
+
+.btn{
+
+    display:inline-block;
+
+    background:#b67a00;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:15px 30px;
+
+    border-radius:30px;
+
+    margin:10px;
+
+    font-size:18px;
+
+    transition:0.3s;
+}
+
+.btn:hover{
+
+    background:#ff9900;
+}
+
+.back-btn{
+
+    margin-top:30px;
+}

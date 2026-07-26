@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Home Care Request Registration</title>
+
+<link rel="stylesheet" href="style_form.css">
+
+</head>
+
+<body>
+<style>
+    body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    margin:0;
+
+    background-image:
+    linear-gradient(
+    rgba(0,0,0,0.55),
+    rgba(0,0,0,0.55)
+    ),
+    url("volunteer.jpeg");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    font-family:Arial,sans-serif;
+}
+</style>
+<div class="container">
+
+<h1>
+Home Care Request Registration
+</h1>
+
+<form action="homecare_register.php" method="POST">
+
+<label>Name:</label>
+
+<input
+type="text"
+name="name"
+placeholder="Enter your name"
+required>
+
+<label>Location:</label>
+
+<input
+type="text"
+name="location"
+placeholder="Enter your location"
+required>
+
+<label>Email:</label>
+
+<input
+type="email"
+name="email"
+placeholder="Enter email"
+required>
+
+<label>Password:</label>
+
+<input
+type="password"
+name="password"
+placeholder="Enter password"
+required>
+
+<label>Contact Number:</label>
+
+<input
+type="tel"
+name="contact"
+pattern="[0-9]{10}"
+placeholder="Enter phone number"
+required>
+
+<small style="color:white;">
+Enter 10 digit number
+</small>
+
+<br><br>
+
+<button type="submit">
+
+Register
+
+</button>
+
+</form>
+
+<br>
+
+<p style="text-align:center;color:white;">
+Already Registered?
+</p>
+
+<br>
+
+<a href="homecare_login.html">
+
+<button>
+Login Now
+</button>
+
+</a>
+
+</div>
+
+</body>
+</html>

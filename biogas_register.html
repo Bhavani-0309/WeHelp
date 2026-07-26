@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Biogas Center Registration</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+
+    background-image:
+
+    linear-gradient(
+    rgba(0,0,0,0.55),
+    rgba(0,0,0,0.55)
+    ),
+
+    url("food.jpeg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:30px;
+}
+
+.container{
+
+    width:600px;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(6px);
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+h1{
+
+    text-align:center;
+
+    color:#ffb000;
+
+    margin-bottom:30px;
+}
+
+label{
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+}
+
+input,
+textarea{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:8px;
+
+    margin-bottom:18px;
+
+    border:none;
+
+    border-radius:5px;
+
+    font-size:16px;
+}
+
+textarea{
+
+    resize:none;
+
+    height:100px;
+}
+
+button{
+
+    width:100%;
+
+    padding:15px;
+
+    background:#b67a00;
+
+    color:white;
+
+    border:none;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    font-weight:bold;
+}
+
+button:hover{
+
+    background:#ff9900;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Biogas Center Registration</h1>
+
+<form action="biogas_register.php" method="POST">
+
+<label>Center Name</label>
+
+<input type="text" name="center_name" required>
+
+<label>Phone Number</label>
+
+<input type="text" name="phone" required>
+
+<label>Email</label>
+
+<input type="email" name="email" required>
+<label>Password</label>
+
+<input type="password" name="password" required>
+
+<label>Location</label>
+
+<textarea name="location" required></textarea>
+
+
+<button type="submit">
+
+Register Center
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

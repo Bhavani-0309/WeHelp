@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+
+<script>
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+
+OneSignalDeferred.push(async function(OneSignal) {
+  await OneSignal.init({
+    appId: "eff9a8e0-4dae-4565-8eb8-25e490f3e0a0",
+  });
+});
+</script>
+
+<title>Donate Food</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+
+    background-image:
+
+    linear-gradient(
+    rgba(0,0,0,0.55),
+    rgba(0,0,0,0.55)
+    ),
+
+    url("food.jpeg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:30px;
+}
+
+.container{
+
+    width:600px;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(6px);
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+h1{
+
+    color:#ffb000;
+
+    text-align:center;
+
+    margin-bottom:30px;
+}
+
+label{
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+}
+
+input,
+textarea,
+select{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:8px;
+
+    margin-bottom:18px;
+
+    border:none;
+
+    border-radius:5px;
+
+    font-size:16px;
+}
+
+textarea{
+
+    resize:none;
+
+    height:100px;
+}
+
+button{
+
+    width:100%;
+
+    padding:15px;
+
+    background:#b67a00;
+
+    color:white;
+
+    border:none;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    font-weight:bold;
+}
+
+button:hover{
+
+    background:#ff9900;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1> Food & Clothes Donation Form</h1>
+
+<p style="
+text-align:center;
+color:white;
+margin-bottom:25px;
+">
+Help donate food and clothes to support needy people
+</p>
+
+<form action="food_upload.php" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="onesignal_id" id="onesignal_id">
+<label>Donor Name</label>
+
+<input type="text" name="donor_name" required>
+
+<label>Phone Number</label>
+
+<input
+type="text"
+name="phone"
+pattern="[0-9]{10}"
+maxlength="10"
+required>
+
+<label>Donation Type</label>
+
+<select name="donation_type" id="donation_type" onchange="toggleFields()" required>
+
+<option value="">Select Type</option>
+
+<option value="Food">Food</option>
+
+<option value="Clothes">Clothes</option>
+
+</select>
+<div id="foodFields" style="display:none;">
+
+<label>Food Name</label>
+<input type="text" name="food_name">
+
+<label>Quantity</label>
+<input type="text" name="food_quantity">
+
+<label>Food Condition</label>
+
+<select name="food_condition"
+id="food_condition"
+onchange="toggleFoodTime()">
+<option value="">Select Condition</option>
+<option value="Fresh">Fresh</option>
+<option value="Expired">Expired</option>
+</select>
+
+</div>
+<div id="clothesFields" style="display:none;">
+
+<label>Clothes Type</label>
+
+<select name="clothes_type" onchange="updateClothesItems()">
+<option value="">Select Type</option>
+<option value="Men Wear">Men Wear</option>
+<option value="Women Wear">Women Wear</option>
+<option value="Kids Wear">Kids Wear</option>
+<option value="Blankets">Blankets</option>
+<option value="Mixed Clothes">Mixed Clothes</option>
+</select>
+
+<label>Size Category</label>
+
+<select name="size_category">
+<option value="">Select Size</option>
+<option value="Small">Small</option>
+<option value="Medium">Medium</option>
+<option value="Large">Large</option>
+<option value="XL">XL</option>
+<option value="Mixed Sizes">Mixed Sizes</option>
+</select>
+<label>Clothes Item</label>
+
+<select name="clothes_item" id="clothes_item">
+
+<option value="">Select Item</option>
+
+</select>
+<label>Quantity</label>
+<input type="text" name="clothes_quantity">
+
+</div>
+<label>Location</label>
+
+<textarea name="location" required></textarea>
+    
+<div id="foodTime" style="display:none;">
+
+<label>Available From Time</label>
+
+<div style="display:flex;gap:10px;">
+
+<select name="from_hour">
+<option value="01">01</option>
+<option value="02">02</option>
+<option value="03">03</option>
+<option value="04">04</option>
+<option value="05">05</option>
+<option value="06">06</option>
+<option value="07">07</option>
+<option value="08">08</option>
+<option value="09">09</option>
+<option value="10">10</option>
+<option value="11">11</option>
+<option value="12">12</option>
+</select>
+
+<select name="from_minute">
+<option value="00">00</option>
+<option value="15">15</option>
+<option value="30">30</option>
+<option value="45">45</option>
+</select>
+
+<select name="from_ampm">
+<option value="AM">AM</option>
+<option value="PM">PM</option>
+</select>
+
+</div>
+
+<br>
+
+<label>Available To Time</label>
+
+<div style="display:flex;gap:10px;">
+
+<select name="to_hour">
+<option value="01">01</option>
+<option value="02">02</option>
+<option value="03">03</option>
+<option value="04">04</option>
+<option value="05">05</option>
+<option value="06">06</option>
+<option value="07">07</option>
+<option value="08">08</option>
+<option value="09">09</option>
+<option value="10">10</option>
+<option value="11">11</option>
+<option value="12">12</option>
+</select>
+
+<select name="to_minute">
+<option value="00">00</option>
+<option value="15">15</option>
+<option value="30">30</option>
+<option value="45">45</option>
+</select>
+
+<select name="to_ampm">
+<option value="AM">AM</option>
+<option value="PM">PM</option>
+</select>
+
+</div>
+
+</div>
+<div id="clothesTime" style="display:none;">
+
+<label>Pickup Date</label>
+
+<input type="date" name="pickup_date">
+
+<label>Available From Time</label>
+
+<div style="display:flex;gap:10px;">
+
+<input type="number"
+name="c_from_hour"
+min="1"
+max="12"
+placeholder="HH">
+
+<input type="number"
+name="c_from_minute"
+min="0"
+max="59"
+placeholder="MM">
+
+<select name="c_from_ampm">
+<option value="AM">AM</option>
+<option value="PM">PM</option>
+</select>
+
+</div>
+
+<br>
+
+<label>Available To Time</label>
+
+<div style="display:flex;gap:10px;">
+
+<input type="number"
+name="c_to_hour"
+min="1"
+max="12"
+placeholder="HH">
+
+<input type="number"
+name="c_to_minute"
+min="0"
+max="59"
+placeholder="MM">
+
+<select name="c_to_ampm">
+<option value="AM">AM</option>
+<option value="PM">PM</option>
+</select>
+
+</div>
+
+</div>
+
+<div id="imageSection" style="display:none;">
+
+<label>Upload Clothes Image</label>
+
+<input type="file" name="food_image" id="food_image">
+
+</div>
+<button type="submit">
+
+Submit Donation
+
+</button>
+
+</form>
+
+</div>
+<script>
+
+
+
+
+function toggleFields()
+{
+    var type =
+    document.getElementById("donation_type").value;
+
+   if(type == "Food")
+{
+    document.getElementById("foodFields").style.display = "block";
+    document.getElementById("clothesFields").style.display = "none";
+
+    document.getElementById("imageSection").style.display = "none";
+
+    toggleFoodTime();
+    document.getElementById("clothesTime").style.display = "none";
+}
+    
+    else if(type == "Clothes")
+{
+    document.getElementById("foodFields").style.display = "none";
+    document.getElementById("clothesFields").style.display = "block";
+
+    document.getElementById("imageSection").style.display = "block";
+
+    document.getElementById("foodTime").style.display = "none";
+    document.getElementById("clothesTime").style.display = "block";
+}
+    else
+{
+    document.getElementById("foodFields").style.display = "none";
+    document.getElementById("clothesFields").style.display = "none";
+
+    document.getElementById("foodTime").style.display = "none";
+    document.getElementById("clothesTime").style.display = "none";
+
+    document.getElementById("imageSection").style.display = "none";
+}
+}
+
+window.onload = function()
+{
+    toggleFields();
+    toggleFoodTime();
+}
+function toggleFoodTime()
+{
+    var type =
+    document.getElementById("donation_type").value;
+
+    var condition =
+    document.getElementById("food_condition").value;
+
+    if(type == "Food" && condition == "Fresh")
+    {
+        document.getElementById("foodTime").style.display = "block";
+    }
+    else
+    {
+        document.getElementById("foodTime").style.display = "none";
+    }
+}
+    function updateClothesItems()
+{
+    var type =
+    document.getElementsByName("clothes_type")[0].value;
+
+    var item =
+    document.getElementById("clothes_item");
+
+    item.innerHTML =
+    "<option value=''>Select Item</option>";
+
+    if(type == "Men Wear")
+    {
+        item.innerHTML +=
+        "<option>Shirts</option>" +
+        "<option>Pants</option>" +
+        "<option>T-Shirts</option>" +
+        "<option>Jeans</option>" +
+        "<option>Formal Wear</option>";
+    }
+
+    else if(type == "Women Wear")
+    {
+        item.innerHTML +=
+        "<option>Sarees</option>" +
+        "<option>Chudidars</option>" +
+        "<option>Tops</option>" +
+        "<option>Leggings</option>" +
+        "<option>Gowns</option>";
+    }
+
+    else if(type == "Kids Wear")
+    {
+        item.innerHTML +=
+        "<option>Boys Wear</option>" +
+        "<option>Girls Wear</option>" +
+        "<option>School Uniforms</option>";
+    }
+
+    else if(type == "Blankets")
+    {
+        item.innerHTML +=
+        "<option>Single Blanket</option>" +
+        "<option>Double Blanket</option>" +
+        "<option>Winter Blanket</option>";
+    }
+
+    else if(type == "Mixed Clothes")
+    {
+        item.innerHTML +=
+        "<option>Mixed Collection</option>";
+    }
+}
+    </script>
+<script>
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+
+OneSignalDeferred.push(async function(OneSignal) {
+
+    setTimeout(function() {
+
+        const subId = OneSignal.User.PushSubscription.id;
+
+        console.log("Permission:",
+            OneSignal.Notifications.permission);
+
+        console.log("Subscribed:",
+            OneSignal.User.PushSubscription.optedIn);
+
+        console.log("Subscription ID:",
+            subId);
+
+        if(subId) {
+            document.getElementById("onesignal_id").value = subId;
+        }
+
+    }, 5000);
+
+});
+</script>
+
+</body>
+
+</html>

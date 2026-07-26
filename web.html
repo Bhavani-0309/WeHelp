@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WE HELP</title>
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f5f5;
+    overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+    width:100%;
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 60px;
+    position:fixed;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo img{
+    width:60px;
+}
+
+.logo h2{
+    color:#ff7a00;
+    font-size:24px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#003344;
+    font-size:18px;
+    font-weight:bold;
+}
+
+nav ul li a:hover{
+    color:#ff7a00;
+}
+
+/* HERO */
+.hero{
+    width:100%;
+    height:100vh;
+    margin-top:90px;
+    position:relative;
+    overflow:hidden;
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:1s;
+}
+
+.slide.active{
+    opacity:1;
+}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:brightness(45%);
+}
+
+.hero-content{
+    position:absolute;
+    top:65%;
+    left:10%;
+    transform:translateY(-65%);
+    color:white;
+    max-width:650px;
+}
+
+.hero-content h1{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:22px;
+}
+
+/* BUTTON */
+.know-btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:15px 35px;
+    background:#003344;
+    color:white;
+    border-radius:50px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.know-btn:hover{
+    background:#ff7a00;
+}
+
+/* SLIDER BUTTONS */
+.prev,.next{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:#003344;
+    color:white;
+    border:none;
+    font-size:24px;
+    padding:15px;
+    cursor:pointer;
+}
+
+.prev{
+    left:20px;
+}
+
+.next{
+    right:20px;
+}
+
+/* SERVICES */
+.services{
+    padding:80px 20px;
+    background:white;
+    text-align:center;
+}
+
+.services h2{
+    font-size:36px;
+    color:#003344;
+    margin-bottom:40px;
+}
+
+.service-container{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.service-box{
+    width:300px;
+    background:#f5f5f5;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.service-box:hover{
+    transform:translateY(-8px);
+}
+
+.service-box img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.service-content{
+    padding:20px;
+}
+
+.service-content h3{
+    font-size:22px;
+    margin-bottom:10px;
+    color:#003344;
+}
+
+.service-content p{
+    font-size:15px;
+    color:#333;
+}
+
+.register-btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 20px;
+    background:#003344;
+    color:white;
+    text-decoration:none;
+    border-radius:25px;
+}
+
+.register-btn:hover{
+    background:#ff7a00;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+
+header{
+    flex-direction:column;
+    gap:10px;
+}
+
+.hero-content h1{
+    font-size:32px;
+}
+
+.hero-content p{
+    font-size:18px;
+}
+
+.service-container{
+    flex-direction:column;
+    align-items:center;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+    <img src="logo.jpeg" alt="WE HELP Logo">
+    <h2>WE HELP</h2>
+</div>
+
+<nav>
+<ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="resources.html">Resources</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+    <li><a href="#services">Login</a></li>
+</ul>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="slide active">
+    <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=1500&q=80">
+</div>
+
+<div class="slide">
+    <img src="https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?auto=format&fit=crop&w=1500&q=80">
+</div>
+
+<div class="slide">
+    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1500&q=80">
+</div>
+
+<div class="slide">
+    <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1500&q=80">
+</div>
+
+<div class="hero-content">
+    <h1>Helping People With Food, Care & Education</h1>
+    <p>We Help connects donors, NGOs, caretakers and volunteers.</p>
+
+    <!-- Know More Button -->
+    <a href="about.html" class="know-btn">Know More</a>
+</div>
+
+<button class="prev">&#10094;</button>
+<button class="next">&#10095;</button>
+
+</section>
+
+<section class="services" id="services">
+
+<h2>Our Services</h2>
+
+<div class="service-container">
+
+    <div class="service-box">
+        <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?auto=format&fit=crop&w=800&q=80">
+        <div class="service-content">
+            <h3>Food Donation</h3>
+            <p>We connect donors with NGOs to distribute food.</p>
+            <a href="register.html" class="register-btn">Register</a>
+        </div>
+    </div>
+
+    <div class="service-box">
+        <img src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?auto=format&fit=crop&w=800&q=80">
+        <div class="service-content">
+            <h3>Old Age Care</h3>
+            <p>We support elderly people with care and shelter.</p>
+            <a href="register.html" class="register-btn">Register</a>
+        </div>
+    </div>
+
+    <div class="service-box">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80">
+        <div class="service-content">
+            <h3>Free Education</h3>
+            <p>Helping students access free learning resources.</p>
+            <a href="register.html" class="register-btn">Register</a>
+        </div>
+    </div>
+
+</div>
+
+</section>
+
+<script>
+
+const slides = document.querySelectorAll('.slide');
+const next = document.querySelector('.next');
+const prev = document.querySelector('.prev');
+
+let index = 0;
+
+function showSlide(i){
+    slides.forEach(slide => slide.classList.remove('active'));
+    slides[i].classList.add('active');
+}
+
+next.onclick = function(){
+    index = (index + 1) % slides.length;
+    showSlide(index);
+};
+
+prev.onclick = function(){
+    index = (index - 1 + slides.length) % slides.length;
+    showSlide(index);
+};
+
+setInterval(function(){
+    index = (index + 1) % slides.length;
+    showSlide(index);
+}, 4000);
+
+</script>
+
+</body>
+</html>
